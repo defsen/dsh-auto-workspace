@@ -6,7 +6,7 @@ Start a session without picking a folder. **New Session in New Folder** appears 
 
 Tested with DeepSeek Harness 0.4.0-rc.1 on macOS, in the standalone app and a local browser. Windows and Linux directory resolution have simulated tests. Remote deployments have not been tested end to end.
 
-1. Clone this repository and run `npm pack` in its root. The JavaScript ships ready to run.
+1. [Download the ready-to-install plugin (.tgz)](https://github.com/defsen/dsh-auto-workspace/releases/download/v0.4.0-rc.3/dsh-auto-workspace-0.4.0-rc.3.tgz) from [GitHub Releases](https://github.com/defsen/dsh-auto-workspace/releases). Leave it packed. The source code archives are for development.
 2. Place the resulting `.tgz` on the Harness host. For a remote server, use a path on that server.
 3. In **Plugins → Add plugin**, enter the absolute archive path prefixed with `file:`. Select **Install**, then **Enable now**. Keep the archive available for profile reinstalls.
 4. Repeat for each profile you use. Restart Harness and refresh any browser tabs if the button does not appear.
@@ -39,6 +39,6 @@ Cleanup depends on the Harness draft storage format and the internal gateway cli
 
 ## Development
 
-Use Node.js 24. Run `node --test test/*.test.js` for the local test suite. For a smoke test, open three sessions, leave the first empty, type an unsent draft in the second and keep the third open. With one connected client, verify that only the first directory disappears and the second draft is restored when reopened.
+Use Node.js 24. Run `npm pack` at the repository root to create the installable archive. Run `node --test test/*.test.js` for the local test suite. For a smoke test, open three sessions, leave the first empty, type an unsent draft in the second and keep the third open. With one connected client, verify that only the first directory disappears and the second draft is restored when reopened.
 
 Write documentation, code comments, tests and commit messages in English. Keep translated UI strings in their target languages. Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix: preserve drafts after reconnecting`.
