@@ -1,0 +1,3 @@
+- insert:
+    - id: auto-workspace
+      name: dsh-auto-workspace
