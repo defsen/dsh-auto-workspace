@@ -2,22 +2,35 @@
 
 Start a session without picking a folder. **New Session in New Folder** appears just below **New Session** in the sidebar. Each click creates a separate directory on the machine running Harness. The original button and shortcuts keep their usual behavior.
 
-## Install
+## Install directly from GitHub
 
-Tested with DeepSeek Harness 0.4.0-rc.1 on macOS, in the standalone app and a local browser. Windows and Linux directory resolution have simulated tests. Remote deployments have not been tested end to end.
+Open **Plugins → Add plugin** in DeepSeek Harness and paste this reference to install version `v0.4.0-rc.3`:
 
-1. [Download the ready-to-install plugin (.tgz)](https://github.com/defsen/dsh-auto-workspace/releases/download/v0.4.0-rc.3/dsh-auto-workspace-0.4.0-rc.3.tgz) from [GitHub Releases](https://github.com/defsen/dsh-auto-workspace/releases). Leave it packed. The source code archives are for development.
-2. Place the resulting `.tgz` on the Harness host. For a remote server, use a path on that server.
-3. In **Plugins → Add plugin**, enter the absolute archive path prefixed with `file:`. Select **Install**, then **Enable now**. Keep the archive available for profile reinstalls.
-4. Repeat for each profile you use. Restart Harness and refresh any browser tabs if the button does not appear.
-
-For a web profile, you can also install from the host CLI. Substitute your profile name and archive path.
-
-```sh
-dsh plugin --profile web add "file:/absolute/path/dsh-auto-workspace-0.4.0-rc.3.tgz"
+```text
+github:defsen/dsh-auto-workspace#v0.4.0-rc.3
 ```
 
-The desktop profile is managed by the app. Use its Plugins page for installation and removal.
+Select **Install**, then **Enable now**. Harness downloads the plugin and its dependencies. No manual download or build is required.
+
+Look for **New Session in New Folder** below **New Session**. If the button is missing, restart Harness and refresh any open browser tabs.
+
+### Web profile via CLI
+
+Run this command on the machine hosting Harness. Replace `web` with your profile name if needed.
+
+```sh
+dsh plugin --profile web add 'github:defsen/dsh-auto-workspace#v0.4.0-rc.3'
+```
+
+Install the plugin once per profile. For the standalone desktop app, use the Plugins page.
+
+### Alternative: install from an archive
+
+[Download the plugin package (.tgz)](https://github.com/defsen/dsh-auto-workspace/releases/download/v0.4.0-rc.3/dsh-auto-workspace-0.4.0-rc.3.tgz) and leave it packed. Place it on the Harness host. In **Plugins → Add plugin**, enter its absolute path prefixed with `file:`, then select **Install** and **Enable now**. Keep the archive available for profile reinstalls.
+
+## Compatibility
+
+Tested with DeepSeek Harness 0.4.0-rc.1 on macOS, in the standalone app and a local browser. Windows and Linux directory resolution have simulated tests. Remote deployments have not been tested end to end.
 
 ## Choose a location
 
